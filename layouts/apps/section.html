@@ -1,0 +1,28 @@
+{{ define "main" }}
+  <section class="article-list">
+    <header class="article-list__header">
+      <h1>{{ .Title }}</h1>
+    </header>
+    <ul class="app-list" role="list">
+      {{ range .Params.apps }}
+        <li class="app-card">
+          <div class="app-card__details">
+            {{ with $.Resources.Get .icon }}
+              <img class="app-card__icon" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+            {{ end }}
+            <h2 class="app-card__title">{{ .name }}</h2>
+            <p class="app-card__description">{{ .description }}</p>
+            <a class="app-card__github" href="{{ .github }}">
+              {{ partial "icon.html" (dict "name" "github") }}
+              <span>View <span class="visually-hidden">{{ .name }} </span>on GitHub</span>
+            </a>
+          </div>
+          {{ $alt := .screenshotAlt }}
+          {{ with $.Resources.Get .screenshot }}
+            <img class="app-card__preview" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" decoding="async">
+          {{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

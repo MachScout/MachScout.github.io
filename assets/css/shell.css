@@ -8,6 +8,7 @@
 .site-nav { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
 .site-nav__list { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .site-nav a { color: inherit; text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--color-accent); }
 .site-nav a:hover { color: var(--color-accent); text-decoration: underline; }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .site-nav-toggle:hover, .theme-toggle:hover { background: var(--color-code); color: var(--color-accent); }

@@ -42,6 +42,12 @@ capitalizeListTitles = false
     title = ""
   [[menu.main]]
     weight = 4
+    identifier = "apps"
+    name = "Apps"
+    pageRef = "/apps"
+    url = "/apps/"
+  [[menu.main]]
+    weight = 5
     identifier = "about"
     pre = ""
     post = ""
